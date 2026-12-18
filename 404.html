@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada · Franco Bertoni</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F4F7F8">
+  <!-- Netlify muestra esta página cuando un link no existe, en cualquier carpeta:
+       por eso las rutas empiezan con "/" (la raíz del sitio) y no con "../" -->
+  <link rel="icon" href="/img/favicon.png?v=4" type="image/png">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="stylesheet" href="/css/inicio.css">
+</head>
+<body class="pagina-404" data-raiz="/">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header data-plantilla="menu"></header>
+
+  <main id="contenido">
+    <section class="portada perdida" id="portada" aria-labelledby="perdida-titulo">
+      <div class="portada__cara-wrap">
+        <div class="portada__cara" data-cara="404">
+          <img class="cara-respaldo" src="/img/franco.webp" width="900" height="900" alt="">
+        </div>
+      </div>
+      <div class="portada__texto">
+        <p class="perdida__codigo dato">Error 404</p>
+        <h1 class="portada__frase" id="perdida-titulo">Esta página no existe. La busqué con los dos ojos.</h1>
+        <div class="perdida__botones">
+          <a class="boton" href="/index.html">Volver al inicio</a>
+          <a class="boton boton--contorno" href="/index.html#trabajos">Ver los trabajos</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="/js/contacto.js"></script>
+  <script src="/js/plantillas.js"></script>
+  <script src="/js/comun.js"></script>
+  <script src="/js/cara-svg.js"></script>
+  <script src="/js/cara.js"></script>
+  <script src="/js/portada.js"></script>
+  <script src="/js/pagina-404.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Franco Bertoni · Diseñador web</title>
+  <meta name="description" content="Franco Bertoni, diseñador web en Buenos Aires. Diseño páginas web a medida para marcas, emprendimientos y eventos.">
+  <meta name="theme-color" content="#F4F7F8">
+  <meta property="og:title" content="Franco Bertoni · Diseñador web">
+  <meta property="og:description" content="Toda marca merece una gran idea.">
+  <meta property="og:image" content="img/compartir.jpg">
+  <link rel="icon" href="img/favicon.png?v=4" type="image/png">
+
+  <!-- Antes de pintar nada: ¿mostramos la intro? (una vez por visita, sin reducir movimiento, sin venir a #trabajos) -->
+  <script>
+    (function () {
+      var d = document.documentElement, ss;
+      try { ss = sessionStorage.getItem('intro-vista'); } catch (e) {}
+      var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var aTrabajos = location.hash === '#trabajos';
+      d.classList.add('js');
+      if (!ss && !reducir && !aTrabajos) d.classList.add('con-intro');
+      if (aTrabajos) { d.classList.add('vuelta'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" id="fuentes-base" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/inicio.css">
+</head>
+<body class="inicio">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- INTRO: pecas → ojos → cara → zoom al ojo. Se saltea con clic, tecla o toque. -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__cara" data-cara="intro"></div>
+    <div class="intro__pupila"></div>
+    <p class="intro__saltar">Tocá o apretá una tecla para saltar</p>
+  </div>
+
+  <div class="fondo-propuesta" aria-hidden="true"></div>
+
+  <!-- menú: lo escribe js/plantillas.js (igual en todas las páginas) -->
+  <header data-plantilla="menu"></header>
+
+  <main id="contenido">
+
+    <!-- 1. PORTADA ============================================== -->
+    <section class="portada" id="portada" aria-labelledby="portada-titulo">
+      <div class="portada__cara-wrap">
+        <div class="portada__cara" data-cara="portada">
+          <img class="cara-respaldo" src="img/franco.webp" width="900" height="900" alt="">
+        </div>
+      </div>
+      <div class="portada__texto">
+        <h1 class="portada__frase" id="portada-titulo">Toda marca merece una gran idea.</h1>
+        <p class="portada__firma">Franco Bertoni · Diseñador web <span class="portada__lugar">en Buenos Aires</span></p>
+      </div>
+      <p class="portada__pista" aria-hidden="true"><span class="pista-mouse">Pasá el mouse por mi cara</span><span class="pista-dedo">Tocá mi cara</span></p>
+    </section>
+
+    <!-- 2. PROPUESTA ============================================ -->
+    <!-- BORRADOR: todos los textos de esta sección son para que los ajustes vos -->
+    <section class="propuesta" id="propuesta" aria-labelledby="propuesta-titulo">
+      <div class="propuesta__intro">
+        <h2 class="propuesta__titulo" id="propuesta-titulo">Hola, soy Franco.</h2>
+        <p class="propuesta__manifiesto" data-borrador>Diseño páginas web a medida para emprendimientos y comercios. No parto de una plantilla: parto de tu marca. Primero entiendo cómo hablás, qué vendés y a quién; después armo una web que se ve, se mueve y se siente como tu marca.</p>
+      </div>
+
+      <div class="propuesta__diferencias" data-borrador>
+        <article class="diferencia">
+          <h3>Me encargo de todo</h3>
+          <p>Lo que ves en el diseño es lo que llega a la web. No hay pasamanos entre un diseñador y un programador: hablás con una sola persona de principio a fin.</p>
+        </article>
+        <article class="diferencia">
+          <h3>Me adapto a tu marca</h3>
+          <p>No tengo un estilo que repito. Una tienda de ropa de los 90, un taller de embragues y un taller de carpintería no pueden tener la misma web.</p>
+        </article>
+        <article class="diferencia">
+          <h3>Cada decisión tiene un porqué</h3>
+          <p>Antes de diseñar investigo tu rubro, tu competencia y a quién le hablás. Las ideas salen de ahí, y te muestro de dónde viene cada una.</p>
+        </article>
+      </div>
+
+      <div class="proceso" data-borrador>
+        <h3 class="proceso__titulo">Cómo trabajo</h3>
+        <div class="proceso__linea" aria-hidden="true"><span></span></div>
+        <ol class="proceso__pasos">
+          <li class="paso"><span class="paso__n dato">01</span><h4>Escucho</h4><p>Charlamos de tu marca, tu rubro y lo que necesitás que haga la web.</p></li>
+          <li class="paso"><span class="paso__n dato">02</span><h4>Armo el mundo</h4><p>Colores, tipografías, tono y cómo se mueve. Te lo muestro antes de programar.</p></li>
+          <li class="paso"><span class="paso__n dato">03</span><h4>Diseño y desarrollo</h4><p>Todo a medida. Ves avances reales, en tu celular y en la compu.</p></li>
+          <li class="paso"><span class="paso__n dato">04</span><h4>Publico y te acompaño</h4><p>La dejamos online y te explico cómo usarla.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. TRABAJOS ============================================= -->
+    <section class="trabajos" id="trabajos" aria-labelledby="trabajos-titulo" data-activo="">
+      <div class="mundos" aria-hidden="true"><!-- los fondos de cada marca los arma js/inicio.js --></div>
+      <div class="trabajos__marco">
+        <header class="trabajos__cabeza">
+          <h2 class="trabajos__titulo" id="trabajos-titulo">Trabajos</h2>
+          <p class="trabajos__ayuda" id="trabajos-ayuda">Elegí una marca y el sitio se transforma en su mundo.</p>
+        </header>
+        <div class="selector" role="group" aria-label="Proyectos" aria-describedby="trabajos-ayuda"><!-- logos: js/inicio.js --></div>
+        <div class="detalle" aria-live="polite">
+          <div class="detalle__texto">
+            <h3 class="detalle__nombre"></h3>
+            <p class="detalle__bajada"></p>
+            <p class="detalle__estado dato"></p>
+            <a class="boton detalle__ver" href="#">Ver proyecto</a>
+          </div>
+          <a class="detalle__video" href="#" tabindex="-1" aria-hidden="true">
+            <video muted loop playsinline preload="none"></video>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SERVICIOS ============================================ -->
+    <section class="servicios" id="servicios" aria-labelledby="servicios-titulo">
+      <header class="servicios__cabeza">
+        <h2 class="servicios__titulo" id="servicios-titulo">Lo que hago</h2>
+        <p class="servicios__ayuda">Tocá lo que necesitás y te dejo el mensaje armado.</p>
+      </header>
+      <!-- BORRADOR: nombres y descripciones de servicios -->
+      <ul class="servicios__lista" data-borrador>
+        <li><button class="servicio" type="button" aria-pressed="false" data-pedido="una web a medida">
+          <span class="servicio__nombre">Web a medida</span>
+          <span class="servicio__desc">Landing, sitio completo o una plataforma para cargar y mostrar contenido, diseñada desde cero para tu marca.</span>
+        </button></li>
+        <li><button class="servicio" type="button" aria-pressed="false" data-pedido="una tienda online" data-ejemplo="recover">
+          <span class="servicio__nombre">Tienda online</span>
+          <span class="servicio__desc">Catálogo, filtros y carrito, pensado para vender desde el celular.</span>
+        </button></li>
+        <li><button class="servicio" type="button" aria-pressed="false" data-pedido="rediseñar mi web actual" data-ejemplo="embrague">
+          <span class="servicio__nombre">Rediseño</span>
+          <span class="servicio__desc">Tu web de Wix, Tiendanube o la que tengas, renovada y a medida.</span>
+        </button></li>
+        <li><button class="servicio" type="button" aria-pressed="false" data-pedido="una página para un evento" data-ejemplo="wishlist">
+          <span class="servicio__nombre">Páginas para eventos</span>
+          <span class="servicio__desc">Un cumpleaños, un casamiento o un amigo invisible: invitación, lista de regalos o lo que el evento necesite.</span>
+        </button></li>
+      </ul>
+      <div class="pedido" aria-live="polite">
+        <p class="pedido__frase"><span class="pedido__inicio">Hola Franco, necesito</span> <span class="pedido__items">…</span></p>
+        <a class="boton boton--claro pedido__enviar" href="#contacto" data-whatsapp-pedido>Mandámelo por WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- 5. CONTACTO: lo escribe js/plantillas.js; los datos están en js/contacto.js -->
+    <section data-plantilla="contacto"></section>
+  </main>
+
+  <!-- Librerías (GSAP y sus plugins gratuitos + Lenis para el scroll suave) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <!-- Datos (los que vas a editar) -->
+  <script src="js/contacto.js"></script>
+  <script src="js/proyectos.js"></script>
+  <!-- Piezas comunes -->
+  <script src="js/plantillas.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/cara-svg.js"></script>
+  <script src="js/cara.js"></script>
+  <!-- Una por sección -->
+  <script src="js/menu.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/portada.js"></script>
+  <script src="js/propuesta.js"></script>
+  <script src="js/trabajos.js"></script>
+  <script src="js/servicios.js"></script>
+  <script src="js/contacto-seccion.js"></script>
+  <!-- El que las pone en marcha -->
+  <script src="js/inicio.js"></script>
+</body>
+</html>
