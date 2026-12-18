@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embrague Concordia · Franco Bertoni</title>
+  <meta name="description" content="Embrague Concordia: rediseño de la web de una empresa familiar de embragues de Concordia, Entre Ríos. Diseño y desarrollo por Franco Bertoni.">
+  <link rel="icon" href="../img/favicon.png?v=4" type="image/png">
+  <meta name="theme-color" content="#121826">
+  <script src="../js/proyectos.js"></script>
+  <script>
+    // pinta el fondo de la marca antes del primer cuadro (sin parpadeo)
+    (function () {
+      var d = document.documentElement; d.classList.add('js');
+      var id = location.pathname.split('/').pop().replace('.html', '');
+      var p = (window.PROYECTOS || []).filter(function (x) { return x.id === id; })[0];
+      if (p) { d.style.setProperty('--p-fondo', p.tema.fondo); d.style.setProperty('--p-texto', p.tema.texto); }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&family=Barlow+Condensed:wght@600;700&family=Chicle&family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=EB+Garamond:ital@0;1&family=Righteous&family=Rubik:wght@400;500&family=Pinyon+Script&family=Montserrat:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/proyecto.css">
+</head>
+<!-- Esta página es una plantilla: el contenido sale de js/proyectos.js según data-proyecto -->
+<body class="proyecto" data-proyecto="embrague" data-raiz="../">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="p-barra">
+    <nav class="p-nav" aria-label="Proyectos">
+      <div class="p-nav__otros"><!-- logos de los otros proyectos --></div>
+      <a class="p-nav__todos" href="../index.html#trabajos">Ver todos los proyectos</a>
+    </nav>
+    <a class="p-barra__nombre" href="../index.html">Franco Bertoni</a>
+  </header>
+  <main id="contenido" class="p-main"><!-- lo arma js/proyecto.js --></main>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script src="../js/contacto.js"></script>
+  <script src="../js/comun.js"></script>
+  <script src="../js/proyecto.js"></script>
+</body>
+</html>
