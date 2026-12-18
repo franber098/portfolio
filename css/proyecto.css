@@ -1,0 +1,161 @@
+/* ==========================================================
+   PROYECTO · página de cada trabajo (con el clima de su marca)
+   Los colores y fuentes vienen de js/proyectos.js → variables --p-*
+   ========================================================== */
+@view-transition { navigation: auto; }
+::view-transition-group(proyecto-media) { animation-duration: .8s; animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
+
+html { background: var(--p-fondo, var(--tinta)); }
+body.proyecto {
+  background: var(--p-fondo, var(--tinta)); color: var(--p-texto, var(--crema));
+  font-family: var(--p-f-marca, var(--f-texto));
+}
+.p-oscuro :focus-visible { outline-color: var(--p-acento); }
+html:not(.p-oscuro) :focus-visible { outline-color: var(--p-texto); }
+
+/* --- barra: los otros proyectos + volver --- */
+.p-barra {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1rem var(--margen);
+  font-family: var(--f-texto); pointer-events: none;
+}
+.p-barra > * { pointer-events: auto; }
+.p-nav {
+  display: flex; align-items: center; gap: .35rem; padding: .35rem .35rem .35rem .5rem;
+  background: color-mix(in srgb, var(--p-fondo) 96%, transparent);
+  border-radius: 999px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--p-texto) 14%, transparent);
+}
+.p-nav__otros { display: flex; align-items: center; gap: .25rem; }
+.p-nav__logo { display: grid; place-items: center; padding: .3rem .45rem; border-radius: 999px; transition: background .3s, transform .4s var(--ease); }
+.p-nav__logo img { height: 1.75rem; width: auto; }
+.p-nav__logo:hover { background: color-mix(in srgb, var(--p-texto) 12%, transparent); transform: translateY(-2px); }
+.p-nav__todos {
+  padding: .65rem 1rem; border-radius: 999px; text-decoration: none; font-size: var(--t-0); font-weight: 600;
+  background: var(--p-texto); color: var(--p-fondo); transition: background .3s, color .3s;
+}
+.p-nav__todos:hover { background: var(--p-acento); color: var(--p-fondo); }
+html[data-marca="embrague"] .p-nav__todos:hover { color: #fff; }
+.p-barra__nombre {
+  font-family: var(--f-display); font-weight: 700; text-decoration: none; font-size: var(--t-1);
+  padding: .6rem 1rem; border-radius: 999px;
+  background: color-mix(in srgb, var(--p-fondo) 96%, transparent);
+}
+
+/* --- portada: el video grande (destino del expand) --- */
+.p-portada { position: relative; height: 100svh; min-height: 520px; }
+.p-portada__media {
+  view-transition-name: proyecto-media;
+  position: absolute; inset: 0; overflow: hidden; background: #000; transform-origin: 50% 0;
+}
+.p-video { width: 100%; height: 100%; object-fit: cover; }
+.p-portada__media::after { /* velo de la marca: abajo para que el título se lea; arriba para que la barra no se pise con el menú del video */
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, var(--p-fondo) 0, var(--p-fondo) 6.5rem, color-mix(in srgb, var(--p-fondo) 60%, transparent) 8.5rem, transparent 11rem),
+    linear-gradient(to top, var(--p-fondo) 0%, var(--p-fondo) 14%, color-mix(in srgb, var(--p-fondo) 88%, transparent) 46%, color-mix(in srgb, var(--p-fondo) 45%, transparent) 66%, transparent 84%);
+}
+.p-portada__texto { position: absolute; left: var(--margen); right: var(--margen); bottom: clamp(1.5rem, 6vh, 3.5rem); z-index: 2; }
+.p-nombre {
+  font-family: var(--p-f-nombre); font-weight: 400; line-height: 1.12; padding-inline-end: .1em; /* 1.05 y no menos: la animación recorta cada letra a su renglón y se comía las colas de la g y la p */ letter-spacing: 0;
+  font-size: clamp(3.2rem, 1rem + 8vw, 10rem);
+}
+html[data-marca="recover"] .p-nombre { text-shadow: 5px 5px 0 var(--p-acento); }
+html[data-marca="embrague"] .p-nombre { text-transform: uppercase; }
+html[data-marca="nakina"] .p-nombre { font-style: italic; font-weight: 500; }
+.p-bajada { margin-top: 1rem; max-width: 40ch; font-size: var(--t-2); line-height: 1.35; }
+
+/* --- ficha --- */
+.p-ficha {
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(2rem, 5vw, 5rem); align-items: center;
+  padding: clamp(5rem, 14vh, 9rem) var(--margen) clamp(3rem, 8vh, 6rem);
+}
+.p-ficha__logo img { width: min(100%, 22rem); height: auto; }
+.p-ficha__logo--chapa { /* el logo de Embrague siempre sobre fondo claro */
+  background: #EDE8E0; padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 6px; width: fit-content;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1), 0 20px 50px -25px #000;
+}
+.p-ficha__logo--chapa img { width: min(100%, 18rem); }
+.p-ficha__datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 1.75rem 2rem; }
+.p-ficha__datos > div { border-top: 1.5px solid color-mix(in srgb, var(--p-texto) 25%, transparent); padding-top: .8rem; }
+.p-ficha__datos dt { font-family: var(--f-dato); color: var(--p-suave); margin-bottom: .35rem; }
+.p-ficha__datos dd { margin: 0; font-size: var(--t-2); line-height: 1.25; font-family: var(--p-f-marca-dato, inherit); }
+html[data-marca="nakina"] .p-ficha__datos dd { font-family: var(--p-f-marca); font-size: calc(var(--t-2) * 1.05); }
+
+/* --- relato --- */
+.p-relato {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 6rem);
+  padding: clamp(3rem, 8vh, 6rem) var(--margen) clamp(4rem, 10vh, 7rem);
+}
+.p-relato__titulo { font-family: var(--p-f-nombre); font-weight: 400; font-size: var(--t-4); line-height: 1; margin-bottom: 1.5rem; }
+html[data-marca="embrague"] .p-relato__titulo { text-transform: uppercase; }
+html[data-marca="nakina"] .p-relato__titulo { font-style: italic; font-weight: 500; }
+.p-relato__texto { font-size: var(--t-2); line-height: 1.5; max-width: 34em; }
+.p-relato__texto + .p-relato__texto { margin-top: 1.25rem; }
+html[data-marca="nakina"] .p-relato__texto { line-height: 1.6; font-size: calc(var(--t-2) * 1.08); }
+.p-link {
+  color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em;
+  text-decoration-color: var(--p-acento); transition: background .3s, color .3s;
+}
+.p-link:hover { background: var(--p-acento); color: var(--p-fondo); text-decoration-color: transparent; }
+html[data-marca="embrague"] .p-link:hover { color: #fff; }
+
+/* --- galería --- */
+.p-galeria {
+  position: relative; display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 3fr); gap: clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(2rem, 6vh, 4rem) var(--margen) clamp(6rem, 16vh, 11rem);
+}
+.p-galeria__compu { display: grid; gap: clamp(2rem, 6vh, 4.5rem); align-content: start; align-items: start; }
+.p-shot { margin: 0; }
+.p-shot--compu { border-radius: 12px; overflow: hidden; background: var(--p-fondo); align-self: start; box-shadow: 0 30px 80px -35px rgba(0, 0, 0, .55), 0 0 0 1px color-mix(in srgb, var(--p-texto) 10%, transparent); }
+.p-shot--1 { width: 86%; margin-left: auto; }
+.p-shot--2 { width: 92%; }
+.p-navegador { display: flex; align-items: center; gap: 1rem; padding: .6rem .9rem; background: color-mix(in srgb, var(--p-texto) 92%, var(--p-fondo)); color: var(--p-fondo); }
+.p-navegador__puntos { display: flex; gap: .35rem; }
+.p-navegador__puntos i { width: .6rem; height: .6rem; border-radius: 50%; background: color-mix(in srgb, var(--p-fondo) 45%, transparent); }
+.p-navegador__url { opacity: .75; font-size: .75rem; }
+.p-shot--compu img { display: block; width: 100%; height: auto; }
+.p-galeria__celu { display: grid; gap: 3rem; align-content: start; padding-top: 8rem; }
+.p-shot--celu {
+  border-radius: 2.2rem; overflow: hidden; border: .45rem solid color-mix(in srgb, var(--p-texto) 90%, #000);
+  background: #000; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6); aspect-ratio: 390 / 844;
+}
+.p-shot--celu img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+/* --- siguiente proyecto --- */
+.p-siguiente { background: var(--s-fondo); color: var(--s-texto); }
+.p-siguiente__link {
+  display: grid; gap: 1rem; text-decoration: none; padding: clamp(5rem, 16vh, 10rem) var(--margen);
+  position: relative; overflow: hidden;
+}
+.p-siguiente__rotulo { opacity: .7; font-family: var(--f-dato); }
+.p-siguiente__nombre {
+  font-family: var(--s-fuente); font-size: clamp(3.4rem, 1rem + 9vw, 11rem); line-height: 1.05;
+  transition: transform .6s var(--ease);
+}
+.p-siguiente__bajada { max-width: 40ch; opacity: .85; font-size: var(--t-2); }
+.p-siguiente__link:hover .p-siguiente__nombre { transform: translateX(1.5rem); }
+
+.p-pie {
+  display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap;
+  padding: 3rem var(--margen) 2rem; background: var(--tinta); color: var(--niebla); font-family: var(--f-texto); font-size: var(--t-0);
+}
+.p-pie__contacto { font-family: var(--f-display); font-weight: 700; font-size: var(--t-4); color: var(--crema); text-decoration: none; letter-spacing: -.02em; font-variation-settings: 'wdth' var(--display-ancho); }
+.p-pie__contacto:hover { color: var(--durazno); }
+.p-error { padding: 8rem var(--margen); }
+
+@media (max-width: 760px) {
+  .p-barra { padding: .75rem; }
+  .p-barra__nombre { display: none; }
+  .p-nav__logo img { height: 1.4rem; }
+  .p-nav__todos { padding: .6rem .8rem; }
+  .p-portada { height: 88svh; }
+  .p-ficha { grid-template-columns: 1fr; }
+  .p-ficha__datos { grid-template-columns: 1fr 1fr; }
+  .p-relato { grid-template-columns: 1fr; }
+  .p-galeria { grid-template-columns: 1fr; }
+  .p-shot--1, .p-shot--2 { width: 100%; }
+  .p-galeria__celu { grid-template-columns: repeat(2, 1fr); padding-top: 0; gap: 1rem; }
+  .p-shot--celu { border-radius: 1.4rem; border-width: .3rem; }
+}
+
